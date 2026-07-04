@@ -1,0 +1,34 @@
+{
+  "Language": "English",
+  "Translate": {
+    "cfg_disable_snipers_name": "Disable Map Snipers",
+    "cfg_disable_snipers_desc": "Removes boundary sniper trigger zones.",
+
+    "cfg_disable_mines_name": "Disable Minefields",
+    "cfg_disable_mines_desc": "Removes boundary minefield trigger zones.",
+
+    "cfg_disable_mon50_name": "Disable Claymores",
+    "cfg_disable_mon50_desc": "Removes Mon-50 mines.",
+
+    "cfg_disable_airwalls_name": "Disable Air Walls",
+    "cfg_disable_airwalls_desc": "Removes all invisible walls.",
+
+    "cfg_disable_shootgun_name": "Disable Shotgun Trap",
+    "cfg_disable_shootgun_desc": "Removes the puzzle trap in Room-4.",
+
+    "cfg_disable_steam_name": "Disable Steam Trap",
+    "cfg_disable_steam_desc": "Removes the puzzle trap in Room-2.",
+
+    "cfg_disable_spike1_name": "Disable Flame Trap",
+    "cfg_disable_spike1_desc": "Removes the puzzle trap in Room-3.",
+
+    "cfg_disable_fire_name": "Disable Spikes Trap",
+    "cfg_disable_fire_desc": "Removes toxic barbed wire and spike pit traps in the labyrinth.",
+
+    "cfg_disable_acid_name": "Disable Acid Trap",
+    "cfg_disable_acid_desc": "Removes the puzzle trap in Room-1.",
+
+    "cfg_disable_potion_name": "Disable Poison Trap",
+    "cfg_disable_potion_desc": "Removes the puzzle trap in Room-5."
+  }
+}

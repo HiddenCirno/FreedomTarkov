@@ -1,0 +1,34 @@
+{
+  "Language": "简体中文",
+  "Translate": {
+    "cfg_disable_snipers_name": "关闭地图狙击手",
+    "cfg_disable_snipers_desc": "移除边界狙击手的判定区",
+
+    "cfg_disable_mines_name": "关闭雷区",
+    "cfg_disable_mines_desc": "移除边界雷区的判定区",
+
+    "cfg_disable_mon50_name": "关闭阔剑地雷",
+    "cfg_disable_mon50_desc": "移除阔剑地雷",
+
+    "cfg_disable_airwalls_name": "关闭空气墙",
+    "cfg_disable_airwalls_desc": "移除所有的空气墙",
+
+    "cfg_disable_shootgun_name": "关闭霰弹陷阱",
+    "cfg_disable_shootgun_desc": "移除4号房的解密陷阱",
+
+    "cfg_disable_steam_name": "关闭蒸汽陷阱",
+    "cfg_disable_steam_desc": "移除2号房的解密陷阱",
+
+    "cfg_disable_spike1_name": "关闭喷火陷阱",
+    "cfg_disable_spike1_desc": "移除3号房的解密陷阱",
+
+    "cfg_disable_fire_name": "关闭地刺陷阱",
+    "cfg_disable_fire_desc": "移除迷宫内的剧毒铁丝网和地刺坑陷阱",
+
+    "cfg_disable_acid_name": "关闭强酸陷阱",
+    "cfg_disable_acid_desc": "移除1号房的解密陷阱",
+
+    "cfg_disable_potion_name": "关闭毒液陷阱",
+    "cfg_disable_potion_desc": "移除5号房的解密陷阱"
+  }
+}
