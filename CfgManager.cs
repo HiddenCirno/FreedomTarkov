@@ -1,9 +1,15 @@
-﻿using BepInEx.Configuration;
+using BepInEx.Configuration;
 using ImmersiveRaidTime;
 using System;
 
 namespace FreedomTarkov
 {
+    /// <summary>
+    /// F12 配置项。
+    ///
+    /// 这个文件基本是原样搬过来的 —— 全是 BepInEx 托管侧 API，
+    /// 不涉及任何游戏类型，所以 5.0 下没有需要改动的地方。
+    /// </summary>
     public class CfgManager
     {
         // 1. 常规配置
@@ -29,120 +35,59 @@ namespace FreedomTarkov
             string section2 = "2. 迷宫陷阱 / Labyrinth";
 
             DisableSnipers = config.Bind(
-                section1,
-                "移除地图狙击手",
-                true,
-                new ConfigDescription(
-                    CfgLocaleManager.Get("cfg_disable_snipers_desc"),
-                    null,
-                    new ConfigurationManagerAttributes { DispName = CfgLocaleManager.Get("cfg_disable_snipers_name") }
-                )
-            );
+                section1, "移除地图狙击手", true,
+                new ConfigDescription(CfgLocaleManager.Get("cfg_disable_snipers_desc"), null,
+                    new ConfigurationManagerAttributes { DispName = CfgLocaleManager.Get("cfg_disable_snipers_name") }));
 
             DisableMines = config.Bind(
-                section1,
-                "移除雷区",
-                true,
-                new ConfigDescription(
-                    CfgLocaleManager.Get("cfg_disable_mines_desc"),
-                    null,
-                    new ConfigurationManagerAttributes { DispName = CfgLocaleManager.Get("cfg_disable_mines_name") }
-                )
-            );
+                section1, "移除雷区", true,
+                new ConfigDescription(CfgLocaleManager.Get("cfg_disable_mines_desc"), null,
+                    new ConfigurationManagerAttributes { DispName = CfgLocaleManager.Get("cfg_disable_mines_name") }));
 
             DisableMon50 = config.Bind(
-                section1,
-                "移除阔剑地雷",
-                true,
-                new ConfigDescription(
-                    CfgLocaleManager.Get("cfg_disable_mon50_desc"),
-                    null,
-                    new ConfigurationManagerAttributes { DispName = CfgLocaleManager.Get("cfg_disable_mon50_name") }
-                )
-            );
+                section1, "移除阔剑地雷", true,
+                new ConfigDescription(CfgLocaleManager.Get("cfg_disable_mon50_desc"), null,
+                    new ConfigurationManagerAttributes { DispName = CfgLocaleManager.Get("cfg_disable_mon50_name") }));
 
             DisableAirWalls = config.Bind(
-                section1,
-                "移除空气墙",
-                false,
-                new ConfigDescription(
-                    CfgLocaleManager.Get("cfg_disable_airwalls_desc"),
-                    null,
-                    new ConfigurationManagerAttributes { DispName = CfgLocaleManager.Get("cfg_disable_airwalls_name") }
-                )
-            );
-
+                section1, "移除空气墙", false,
+                new ConfigDescription(CfgLocaleManager.Get("cfg_disable_airwalls_desc"), null,
+                    new ConfigurationManagerAttributes { DispName = CfgLocaleManager.Get("cfg_disable_airwalls_name") }));
 
             DisableShootGun = config.Bind(
-                section2,
-                "关闭霰弹枪陷阱",
-                false,
-                new ConfigDescription(
-                    CfgLocaleManager.Get("cfg_disable_shootgun_desc"),
-                    null,
-                    new ConfigurationManagerAttributes { DispName = CfgLocaleManager.Get("cfg_disable_shootgun_name") }
-                )
-            );
+                section2, "关闭霰弹枪陷阱", false,
+                new ConfigDescription(CfgLocaleManager.Get("cfg_disable_shootgun_desc"), null,
+                    new ConfigurationManagerAttributes { DispName = CfgLocaleManager.Get("cfg_disable_shootgun_name") }));
 
             DisableSteam = config.Bind(
-                section2,
-                "关闭蒸气陷阱",
-                false,
-                new ConfigDescription(
-                    CfgLocaleManager.Get("cfg_disable_steam_desc"),
-                    null,
-                    new ConfigurationManagerAttributes { DispName = CfgLocaleManager.Get("cfg_disable_steam_name") }
-                )
-            );
+                section2, "关闭蒸气陷阱", false,
+                new ConfigDescription(CfgLocaleManager.Get("cfg_disable_steam_desc"), null,
+                    new ConfigurationManagerAttributes { DispName = CfgLocaleManager.Get("cfg_disable_steam_name") }));
 
+            // ⚠ 注意：变量名 `DisableSpike1` 对应的是**喷火**陷阱，
+            //   而 `DisableFire` 对应的是**地刺**陷阱。这是原版如此，
+            //   与 DangerousZoneManager 里的名字匹配是配套的，不要"顺手改正"。
             DisableSpike1 = config.Bind(
-                section2,
-                "关闭喷火陷阱",
-                false,
-                new ConfigDescription(
-                    CfgLocaleManager.Get("cfg_disable_spike1_desc"),
-                    null,
-                    new ConfigurationManagerAttributes { DispName = CfgLocaleManager.Get("cfg_disable_spike1_name") }
-                )
-            );
+                section2, "关闭喷火陷阱", false,
+                new ConfigDescription(CfgLocaleManager.Get("cfg_disable_spike1_desc"), null,
+                    new ConfigurationManagerAttributes { DispName = CfgLocaleManager.Get("cfg_disable_spike1_name") }));
 
             DisableFire = config.Bind(
-                section2,
-                "关闭地刺陷阱",
-                true,
-                new ConfigDescription(
-                    CfgLocaleManager.Get("cfg_disable_fire_desc"),
-                    null,
-                    new ConfigurationManagerAttributes { DispName = CfgLocaleManager.Get("cfg_disable_fire_name") }
-                )
-            );
+                section2, "关闭地刺陷阱", true,
+                new ConfigDescription(CfgLocaleManager.Get("cfg_disable_fire_desc"), null,
+                    new ConfigurationManagerAttributes { DispName = CfgLocaleManager.Get("cfg_disable_fire_name") }));
 
             DisableAcid = config.Bind(
-                section2,
-                "关闭强酸陷阱",
-                false,
-                new ConfigDescription(
-                    CfgLocaleManager.Get("cfg_disable_acid_desc"),
-                    null,
-                    new ConfigurationManagerAttributes { DispName = CfgLocaleManager.Get("cfg_disable_acid_name") }
-                )
-            );
+                section2, "关闭强酸陷阱", false,
+                new ConfigDescription(CfgLocaleManager.Get("cfg_disable_acid_desc"), null,
+                    new ConfigurationManagerAttributes { DispName = CfgLocaleManager.Get("cfg_disable_acid_name") }));
 
             DisablePotion = config.Bind(
-                section2,
-                "关闭毒液陷阱",
-                false,
-                new ConfigDescription(
-                    CfgLocaleManager.Get("cfg_disable_potion_desc"),
-                    null,
-                    new ConfigurationManagerAttributes { DispName = CfgLocaleManager.Get("cfg_disable_potion_name") }
-                )
-            );
+                section2, "关闭毒液陷阱", false,
+                new ConfigDescription(CfgLocaleManager.Get("cfg_disable_potion_desc"), null,
+                    new ConfigurationManagerAttributes { DispName = CfgLocaleManager.Get("cfg_disable_potion_name") }));
 
-            config.SettingChanged += (sender, args) =>
-            {
-                OnSettingsChanged?.Invoke();
-            };
+            config.SettingChanged += (sender, args) => OnSettingsChanged?.Invoke();
         }
     }
 }

@@ -1,0 +1,75 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <!--
+    FreedomTarkov (自由塔科夫) → SPT 5.0 (BepInEx 6 / Unity IL2CPP)
+
+    功能：战局开始时把地图上的危险区找出来，按 F12 配置开关（SetActive）。
+      · 常规：狙击区 / 雷区 / 阔剑地雷 / 空气墙
+      · 迷宫：霰弹枪陷阱 / 蒸气 / 喷火 / 地刺 / 强酸 / 毒液
+
+    ── 依赖核查结论（移植前逐项对照过 5.0 的 interop）──────────────
+      SniperFiringZone / Minefield / MineDirectionalColliders /
+      MineDirectional / HandlerShoot                                   ✓ 五个全在
+      GameWorld.OnGameStarted                                          ✓
+      UnityEngine.Object.FindObjectsOfType(Type)                       ✓ 非泛型重载存在
+      UnityEngine.Object.FindObjectsOfType(Type, bool)                 ✓
+
+    ── 与原版（4.x / Mono）的差异 ────────────────────────────────
+      1. BaseUnityPlugin/Awake → BasePlugin/Load；删掉无意义的空 Start/Update/OnGUI
+      2. harmony.PatchAll() → PatchAll(typeof(GameStartPatch))，显式指定
+      3. **六处 FindObjectsOfType<T>() 泛型调用 → 非泛型 FindObjectsOfType(Type)**
+      4. **7 次 LINQ 遍历压成 1 次循环**（原版对整场景几万个 Transform 扫了 7 遍）
+      5. 自定义 MonoBehaviour：加 (IntPtr) 构造 + ClassInjector 注册 + 非泛型 AddComponent
+      6. Newtonsoft.Json 的 interop 程序集是代理壳 → 改用 System.Text.Json
+      7. nameof(GameWorld.OnGameStarted) → 字符串 + AccessTools（private 方法 nameof 编译不过）
+      8. Unity 对象判空补 .Pointer != IntPtr.Zero（interop 代理上 != null 不可靠）
+      9. 每类危险区打印「匹配到 N 个」—— 命名一变就能立刻看出来，而不是静默失效
+  -->
+
+  <PropertyGroup>
+    <TargetFramework>net6.0</TargetFramework>
+    <LangVersion>latest</LangVersion>
+    <AssemblyName>FreedomTarkov</AssemblyName>
+    <RootNamespace>FreedomTarkov</RootNamespace>
+    <Version>5.0.0</Version>
+    <AppendTargetFrameworkToOutputPath>false</AppendTargetFrameworkToOutputPath>
+    <Nullable>disable</Nullable>
+    <NoWarn>$(NoWarn);CS0436;CS0108;CS0114</NoWarn>
+    <OutDir>I:\build\BepInEx\plugins\FreedomTarkov</OutDir>
+  </PropertyGroup>
+
+  <PropertyGroup>
+    <GameDir>I:\build</GameDir>
+    <BepInExCore>$(GameDir)\BepInEx\core</BepInExCore>
+    <InteropDir>$(GameDir)\BepInEx\interop</InteropDir>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <Reference Include="BepInEx.Core">
+      <HintPath>$(BepInExCore)\BepInEx.Core.dll</HintPath><Private>false</Private>
+    </Reference>
+    <Reference Include="BepInEx.Unity.IL2CPP">
+      <HintPath>$(BepInExCore)\BepInEx.Unity.IL2CPP.dll</HintPath><Private>false</Private>
+    </Reference>
+    <Reference Include="0Harmony">
+      <HintPath>$(BepInExCore)\0Harmony.dll</HintPath><Private>false</Private>
+    </Reference>
+    <Reference Include="Il2CppInterop.Runtime">
+      <HintPath>$(BepInExCore)\Il2CppInterop.Runtime.dll</HintPath><Private>false</Private>
+    </Reference>
+    <Reference Include="Il2CppInterop.Common">
+      <HintPath>$(BepInExCore)\Il2CppInterop.Common.dll</HintPath><Private>false</Private>
+    </Reference>
+  </ItemGroup>
+
+  <ItemGroup>
+    <Reference Include="$(InteropDir)\*.dll"><Private>false</Private></Reference>
+  </ItemGroup>
+
+  <ItemGroup>
+    <None Update="locales\*.json">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </None>
+  </ItemGroup>
+
+</Project>

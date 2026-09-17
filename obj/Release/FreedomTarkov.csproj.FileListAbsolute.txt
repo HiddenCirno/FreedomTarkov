@@ -1,0 +1,15 @@
+I:\build\BepInEx\plugins\FreedomTarkov\locales\en-us.json
+I:\build\BepInEx\plugins\FreedomTarkov\locales\zh-cn.json
+I:\build\BepInEx\plugins\FreedomTarkov\FreedomTarkov.deps.json
+I:\build\BepInEx\plugins\FreedomTarkov\FreedomTarkov.dll
+I:\build\BepInEx\plugins\FreedomTarkov\FreedomTarkov.pdb
+I:\build\codespace\FreedomTarkov\obj\Release\FreedomTarkov.csproj.AssemblyReference.cache
+I:\build\codespace\FreedomTarkov\obj\Release\FreedomTarkov.GeneratedMSBuildEditorConfig.editorconfig
+I:\build\codespace\FreedomTarkov\obj\Release\FreedomTarkov.AssemblyInfoInputs.cache
+I:\build\codespace\FreedomTarkov\obj\Release\FreedomTarkov.AssemblyInfo.cs
+I:\build\codespace\FreedomTarkov\obj\Release\FreedomTarkov.csproj.CoreCompileInputs.cache
+I:\build\codespace\FreedomTarkov\obj\Release\FreedomTarkov.sourcelink.json
+I:\build\codespace\FreedomTarkov\obj\Release\FreedomTarkov.dll
+I:\build\codespace\FreedomTarkov\obj\Release\refint\FreedomTarkov.dll
+I:\build\codespace\FreedomTarkov\obj\Release\FreedomTarkov.pdb
+I:\build\codespace\FreedomTarkov\obj\Release\ref\FreedomTarkov.dll
